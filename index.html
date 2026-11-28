@@ -1,1 +1,193 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>س</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4d3a">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--g:#1f4d3a;--m:#6b7a72;--b:rgba(31,77,58,.15);--gl:rgba(255,255,255,.65);--gp:rgba(214,221,217,.95)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{position:fixed;inset:0;font-family:Cairo,Tahoma,sans-serif;color:#16241d;background:radial-gradient(circle at 85% 8%,#e3f1ea,transparent 40%),#fff}
+.screen{position:absolute;inset:0;padding:calc(18px + env(safe-area-inset-top,0px)) 18px 28px;overflow-x:hidden;overflow-y:auto;transform:translateX(-40px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s,opacity .35s,visibility 0s .35s}
+.screen.bk{transform:translateX(40px)}
+.screen.on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s,opacity .35s}
+.gl{background:var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--b);border-radius:20px;box-shadow:0 8px 28px rgba(31,77,58,.1);transition:background .12s,transform .12s}
+.gl:active,.btn:active,.tb button:active{background:var(--gp);transform:scale(.96)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn,.tb button{padding:11px 18px;border-radius:14px;border:1px solid var(--b);background:var(--gl);font-weight:700;transition:background .12s,transform .12s}
+.tb button{padding:8px 11px;border-radius:11px;font-weight:400}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.p:active{background:#143528}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.top h2{margin:0;font-size:20px;flex:1}
+.logo{width:64px;height:64px;margin:auto;border-radius:22px;background:linear-gradient(145deg,#2d6a50,var(--g));color:#fff;display:grid;place-items:center;font-size:40px;font-weight:700}
+.hero{text-align:center;padding:26px 0 22px}
+.hero h1{margin:12px 0 4px;font-size:30px}
+.hero p{margin:0;color:var(--m)}
+.card{display:flex;align-items:center;gap:14px;padding:22px;width:100%;margin-bottom:14px;text-align:right}
+.card.d{background:rgba(31,77,58,.92);color:#fff;border-color:var(--g)}
+.card.d:active{background:#143528}
+.card i{font-style:normal;font-size:30px}
+.card b{font-size:18px;display:block}
+.card small{opacity:.75}
+.go{margin-inline-start:auto;padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.2);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sub{padding:26px 8px;text-align:center;font-weight:700;font-size:17px}
+.f{display:block;margin-bottom:12px}
+.f span{font-size:13px;color:var(--m);display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--b);background:rgba(255,255,255,.85);color:#16241d}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.sec{padding:16px;margin-bottom:14px}
+.sec h3{margin:0 0 12px;font-size:15px;color:var(--g)}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.q{min-height:180px;padding:14px;border-radius:16px;border:1px solid var(--b);background:#fff;outline:none;line-height:1.8}
+.q img{max-width:100%}
+.q table{border-collapse:collapse;width:100%}
+.q td{border:1px solid #777;padding:6px}
+.nav{display:flex;gap:10px;align-items:center;margin-top:14px}
+.nav span{flex:1;text-align:center;color:var(--m)}
+.bg{position:fixed;inset:0;background:rgba(20,30,25,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.bg.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);border-radius:26px 26px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .4s}
+.bg.on .sheet{transform:none}
+.sheet .btn{display:block;width:100%;margin-top:10px;text-align:center}
+.pw{max-width:100%;overflow:auto;border-radius:12px;background:#e9edeb;padding:10px}
+.paper{flex:none;background:#fff;width:595px;min-height:842px;padding:34px;color:#000}
+.paper .h{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;gap:4px 12px}
+.paper .t{text-align:center;width:100%;font-weight:700}
+.paper .qi{margin-bottom:14px;display:flex;gap:8px}
+.paper .n{font-weight:700}
+.paper .b{flex:1}
+.paper .s{white-space:nowrap}
+.paper .ft{border-top:1px solid #000;margin-top:24px;padding-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.paper .mo{text-align:center;width:100%}
+.task{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:10px}
+.task.d span{text-decoration:line-through;opacity:.5}
+.task span{flex:1}
+.task input{width:22px;height:22px;accent-color:var(--g)}
+.x{background:none;border:0;font-size:18px;color:var(--m)}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .3s;z-index:30;pointer-events:none}
+.toast.on{opacity:1}
+@media print{body{position:static;overflow:visible}.screen,.bg,.toast{display:none!important}#prev{display:block!important;position:static;opacity:1;visibility:visible;transform:none;padding:0}#prev .top{display:none}.pw{padding:0;background:#fff;overflow:visible}.paper{zoom:1!important}}
+</style>
+</head>
+<body>
+<section class="screen on" id="home">
+<div class="hero"><div class="logo">س</div><h1>س</h1><p>اكتب أسئلتك بكل سهولة وصدرها بالشكل الذي تريده</p></div>
+<button class="gl card d" onclick="go('subjects')"><i>✏️</i><span><b>إنشاء الأسئلة</b><small>صمّم ورقة امتحان كاملة</small></span><span class="go">ابدأ الآن</span></button>
+<button class="gl card" onclick="go('tasks')"><i>📋</i><span><b>المهام والملاحظات</b><small>نظّم يومك</small></span></button>
+</section>
+<section class="screen" id="subjects">
+<div class="top"><button class="btn" onclick="back()">→</button><h2>اختر المادة</h2></div>
+<div class="grid" id="sg"></div>
+<div class="row" style="margin-top:16px"><input id="ns" placeholder="مادة أخرى..."><button class="btn" style="flex:none" onclick="as()">إضافة</button></div>
+</section>
+<section class="screen" id="setup">
+<div class="top"><button class="btn" onclick="back()">→</button><h2>إعدادات الورقة</h2><button class="btn" onclick="op('tpl')">النماذج</button></div>
+<div class="gl sec"><h3>الورقة</h3>
+<div class="row"><label class="f"><span>القياس</span><select id="size"><option>A4</option><option>A5</option></select></label>
+<label class="f"><span>الخط</span><select id="font"><option>Cairo</option><option>Tahoma</option><option>Arial</option><option>Times New Roman</option></select></label></div>
+<div class="row"><label class="f"><span>حجم الخط</span><input id="fsize" type="number" value="16" min="10" max="30"></label>
+<label class="f"><span>الإطار</span><select id="frame"><option value="0">بدون</option><option value="1">مع إطار</option></select></label>
+<label class="f"><span>اللون</span><input id="fcolor" type="color" value="#1f4d3a" style="padding:2px;height:44px"></label></div>
+<label class="f"><span>شكل السؤال</span><select id="qstyle"><option value="o">السؤال الأول، السؤال الثاني ...</option><option value="s">س١، س٢ ...</option><option value="q">Q1, Q2 ...</option></select></label></div>
+<div class="gl sec"><h3>الترويسة</h3>
+<label class="f"><span>اسم المدرسة</span><input id="school"></label>
+<div class="row"><label class="f"><span>نوع الامتحان</span><input id="etype" placeholder="امتحان نهاية الفصل"></label>
+<label class="f"><span>العام الدراسي</span><input id="year" placeholder="2026 / 2027"></label></div>
+<div class="row"><label class="f"><span>الوقت</span><input id="time" placeholder="ساعتان"></label>
+<label class="f"><span>التاريخ</span><input id="date" type="date"></label></div>
+<label class="f"><span>خانة إضافية</span><input id="extra" placeholder="الصف: السادس"></label></div>
+<div class="gl sec"><h3>التذييل</h3>
+<div class="row"><label class="f"><span>أستاذ المادة</span><input id="teacher"></label>
+<label class="f"><span>مدير المدرسة</span><input id="principal"></label></div>
+<label class="f"><span>عبارة تحفيزية</span><input id="motto" placeholder="بالتوفيق للجميع"></label></div>
+<div class="row"><button class="btn" onclick="st_()">حفظ كنموذج</button><button class="btn p" onclick="te()">متابعة إلى الأسئلة</button></div>
+</section>
+<section class="screen" id="editor">
+<div class="top"><button class="btn" onclick="back()">→</button><h2 id="et">الأسئلة</h2><button class="btn" onclick="pv()">معاينة</button></div>
+<div class="tb"><button onclick="cm('undo')">↶</button><button onclick="cm('redo')">↷</button><button onclick="cm('bold')"><b>B</b></button><button onclick="cm('italic')"><i>I</i></button><button onclick="cm('underline')"><u>U</u></button><button onclick="sz(1)">A+</button><button onclick="sz(-1)">A−</button></div>
+<div class="tb"><button onclick="$('img').click()">🖼 صورة</button><button onclick="tb()">▦ جدول</button><button onclick="cm('insertUnorderedList')">• نقاط</button><button onclick="op('shp')">△ أشكال</button><button onclick="ly(1)">⬆</button><button onclick="ly(-1)">⬇</button></div>
+<input type="file" id="img" accept="image/*" hidden onchange="ai(this)">
+<div class="q" id="q" contenteditable="true" onclick="pk(event)"></div>
+<div class="row" style="margin-top:10px;align-items:center"><span style="flex:none">الدرجة:</span><input id="score" type="number" min="0" placeholder="0"></div>
+<div class="nav"><button class="btn" onclick="sp(-1)">السابق</button><span id="cnt"></span><button class="btn" onclick="sp(1)">التالي</button></div>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="nq()">＋ سؤال جديد</button><button class="btn" onclick="dq()">حذف السؤال</button></div>
+</section>
+<section class="screen" id="prev">
+<div class="top"><button class="btn" onclick="back()">→</button><h2>المعاينة</h2><button class="btn p" onclick="op('exp')">تصدير</button></div>
+<div class="pw"><div class="paper" id="paper"></div></div>
+</section>
+<section class="screen" id="tasks">
+<div class="top"><button class="btn" onclick="back()">→</button><h2>المهام والملاحظات</h2></div>
+<div class="row" style="margin-bottom:14px"><input id="tin" placeholder="مهمة جديدة"><button class="btn p" style="flex:none" onclick="at()">إضافة</button></div>
+<div id="tl"></div>
+<textarea id="notes" rows="6" placeholder="ملاحظات حرة..." oninput="W('notes',this.value)"></textarea>
+</section>
+<div class="bg" id="exp" onclick="cl(event)"><div class="sheet"><h3 style="margin:0">تصدير الورقة</h3><button class="btn p" onclick="ex('pdf')">حفظ PDF</button><button class="btn" onclick="ex('jpg')">حفظ صورة JPG</button><button class="btn" onclick="$('exp').classList.remove('on');window.print()">طباعة</button></div></div>
+<div class="bg" id="tpl" onclick="cl(event)"><div class="sheet"><h3 style="margin:0">النماذج الجاهزة</h3><div id="tpll"></div></div></div>
+<div class="bg" id="shp" onclick="cl(event)"><div class="sheet"><h3 style="margin:0">أشكال هندسية</h3><div class="grid" style="margin-top:10px"><button class="btn" onclick="sh('r')">▭ مستطيل</button><button class="btn" onclick="sh('c')">◯ دائرة</button><button class="btn" onclick="sh('t')">△ مثلث</button><button class="btn" onclick="sh('l')">— خط</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=i=>document.getElementById(i),
+S=(k,d)=>{try{return JSON.parse(localStorage.getItem('s_'+k))||d}catch(e){return d}},
+W=(k,v)=>{try{localStorage.setItem('s_'+k,JSON.stringify(v))}catch(e){}};
+let stk=['home'],subs=S('subs',['العربية','الإسلامية','الكيمياء','الإنكليزي','الرياضيات','الفيزياء']),sub='',qs=[{h:'',s:''}],cur=0,tasks=S('tasks',[]),tpls=S('tpls',[]),sel=null,fs=3;
+const F=['size','font','fsize','frame','fcolor','school','etype','year','time','date','extra','qstyle','teacher','principal','motto'];
+function go(id){const c=$(stk[stk.length-1]);c.classList.remove('on');c.classList.add('bk');const n=$(id);n.classList.remove('bk');requestAnimationFrame(()=>n.classList.add('on'));stk.push(id);if(id=='tasks')rt()}
+function back(){if(stk.length<2)return;$(stk.pop()).classList.remove('on','bk');const p=$(stk[stk.length-1]);p.classList.remove('bk');p.classList.add('on')}
+function op(id){$(id).classList.add('on');if(id=='tpl')rp()}
+function cl(e){if(e.target.classList.contains('bg'))e.target.classList.remove('on')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function rs(){$('sg').innerHTML=subs.map((s,i)=>`<button class="gl sub" onclick="ps(${i})">${s}</button>`).join('')}
+function ps(i){sub=subs[i];go('setup')}
+function as(){const v=$('ns').value.trim();if(!v)return;subs.push(v);W('subs',subs);$('ns').value='';rs()}
+function cfg(){const c={};F.forEach(f=>c[f]=$(f).value);return c}
+function st_(){const n=prompt('اسم النموذج:');if(!n)return;tpls.push({n,c:cfg()});W('tpls',tpls);toast('تم حفظ النموذج')}
+function rp(){$('tpll').innerHTML=tpls.length?tpls.map((t,i)=>`<button class="btn" onclick="ut(${i})">${t.n}</button>`).join(''):'<p style="color:var(--m)">لا توجد نماذج محفوظة بعد.</p>'}
+function ut(i){const c=tpls[i].c;F.forEach(f=>{if(c[f]!==undefined)$(f).value=c[f]});$('tpl').classList.remove('on');toast('تم تطبيق النموذج')}
+function te(){qs=[{h:'',s:''}];cur=0;$('et').textContent='أسئلة '+sub;go('editor');lq()}
+function kp(){qs[cur]={h:$('q').innerHTML,s:$('score').value}}
+function lq(){$('q').innerHTML=qs[cur].h;$('score').value=qs[cur].s;$('cnt').textContent=`سؤال ${cur+1} من ${qs.length}`}
+function sp(d){kp();const n=cur+d;if(n<0||n>=qs.length)return;cur=n;lq()}
+function nq(){kp();qs.push({h:'',s:''});cur=qs.length-1;lq();$('q').focus()}
+function dq(){if(qs.length<2)qs=[{h:'',s:''}];else{qs.splice(cur,1);cur=Math.max(0,cur-1)}lq()}
+function cm(c){$('q').focus();document.execCommand(c)}
+function sz(d){fs=Math.min(7,Math.max(1,fs+d));$('q').focus();document.execCommand('fontSize',false,fs)}
+function ins(h){$('q').focus();document.execCommand('insertHTML',false,h)}
+function tb(){const r=+prompt('عدد الصفوف:','3'),c=+prompt('عدد الأعمدة:','3');if(!r||!c)return;ins('<table>'+('<tr>'+'<td>&nbsp;</td>'.repeat(c)+'</tr>').repeat(r)+'</table><br>')}
+function ai(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>ins(`<img src="${r.result}" style="position:relative;z-index:1;width:50%">`);r.readAsDataURL(f);i.value=''}
+function sh(t){$('shp').classList.remove('on');const m={r:'<span style="display:inline-block;width:90px;height:50px;border:2px solid #000;position:relative;z-index:1"></span>',c:'<span style="display:inline-block;width:60px;height:60px;border:2px solid #000;border-radius:50%;position:relative;z-index:1"></span>',t:'<svg width="70" height="60" style="position:relative;z-index:1"><polygon points="35,4 66,56 4,56" fill="none" stroke="#000" stroke-width="2"/></svg>',l:'<span style="display:inline-block;width:120px;border-top:2px solid #000;position:relative;z-index:1"></span>'};ins(m[t]+'&nbsp;')}
+function pk(e){const t=e.target;if(sel)sel.style.outline='';if(t!==$('q')&&/^(IMG|SPAN|svg)$/.test(t.tagName)){sel=t;t.style.outline='2px dashed #2d6a50'}else sel=null}
+function ly(d){if(!sel){toast('اضغط على صورة أو شكل أولاً');return}sel.style.zIndex=(+sel.style.zIndex||1)+d;toast('الطبقة: '+sel.style.zIndex)}
+function qn(i,s){const n=i+1,O=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];if(s=='s')return 'س'+String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+':';if(s=='q')return 'Q'+n+':';return 'السؤال '+(O[i]||n)+':'}
+function pv(){kp();const c=cfg(),p=$('paper'),w=c.size=='A5'?420:595,h=c.size=='A5'?595:842;
+p.style.cssText=`width:${w}px;min-height:${h}px;font-family:${c.font},Cairo,sans-serif;font-size:${c.fsize}px;border:${c.frame=='1'?'4px double '+c.fcolor:'none'}`;
+const hd=['المادة: '+sub,c.time&&'الوقت: '+c.time,c.date&&'التاريخ: '+c.date,c.extra].filter(Boolean).map(x=>`<span>${x}</span>`).join(''),tot=qs.reduce((a,q)=>a+(+q.s||0),0);
+p.innerHTML=`<div class="h"><div class="t">${c.school}</div><div class="t">${[c.etype,c.year].filter(Boolean).join(' - ')}</div>${hd}</div>`+qs.map((q,i)=>`<div class="qi"><span class="n">${qn(i,c.qstyle)}</span><div class="b">${q.h||'&nbsp;'}</div>${q.s?`<span class="s">(${q.s} د)</span>`:''}</div>`).join('')+`<div class="ft">${c.teacher?`<span>أستاذ المادة: ${c.teacher}</span>`:''}${c.principal?`<span>مدير المدرسة: ${c.principal}</span>`:''}${tot?`<span>المجموع: ${tot}</span>`:''}${c.motto?`<div class="mo">${c.motto}</div>`:''}</div>`;
+p.style.zoom=Math.min(1,(innerWidth-56)/w);go('prev')}
+async function ex(t){$('exp').classList.remove('on');const p=$('paper'),z=p.style.zoom;p.style.zoom=1;
+try{if(!window.html2canvas||!window.jspdf)throw 0;const cv=await html2canvas(p,{scale:3,backgroundColor:'#fff'});let b,n;
+if(t=='jpg'){b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.95));n='exam.jpg'}
+else{const d=new jspdf.jsPDF('p','mm',$('size').value=='A5'?'a5':'a4'),W_=d.internal.pageSize.getWidth();d.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,W_,cv.height*W_/cv.width);b=d.output('blob');n='exam.pdf'}
+const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('تم الحفظ')}catch(e){toast('تعذّر التصدير')}
+p.style.zoom=z}
+function rt(){$('tl').innerHTML=tasks.map((t,i)=>`<div class="gl task ${t.d?'d':''}"><input type="checkbox" ${t.d?'checked':''} onchange="tg(${i},this.checked)"><span>${t.t.replace(/</g,'&lt;')}</span><button class="x" onclick="rm(${i})">✕</button></div>`).join('')||'<p style="color:var(--m);text-align:center">أضف أول مهمة لك.</p>';$('notes').value=S('notes','')}
+function tg(i,v){tasks[i].d=v;W('tasks',tasks);rt()}
+function rm(i){tasks.splice(i,1);W('tasks',tasks);rt()}
+function at(){const v=$('tin').value.trim();if(!v)return;tasks.unshift({t:v,d:false});W('tasks',tasks);$('tin').value='';rt()}
+rs();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+                                                                                                                                                                                     </html>
